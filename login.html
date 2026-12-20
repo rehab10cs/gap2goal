@@ -1,0 +1,119 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Login or register to Gap2Goal." />
+    <title>Gap2Goal | Login and Register</title>
+
+    <!-- External stylesheet (presentation) and script (behaviour) -->
+    <link rel="stylesheet" href="style.css" />
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+    <header>
+        <h1>Gap2Goal</h1>
+        <p>From Skill Gaps to Career Goals</p>
+
+        <nav aria-label="Main Navigation">
+            <a href="index.html">Home</a>
+        </nav>
+    </header>
+
+    <main>
+
+        <!-- Student Login -->
+        <section id="login">
+            <h2>Student Login</h2>
+
+            <form id="student-login-form" method="post" novalidate>
+                <div>
+                    <label for="student-email">Email Address:</label>
+                    <input type="email" id="student-email"
+                           name="email" required autocomplete="email" />
+                </div>
+
+                <div>
+                    <label for="student-password">Password:</label>
+                    <input type="password" id="student-password"
+                           name="password" required
+                           autocomplete="current-password" />
+                </div>
+
+                <button type="submit">Log In</button>
+            </form>
+        </section>
+
+        <!-- Student Registration -->
+        <section id="register">
+            <h2>Create Student Account</h2>
+
+            <form id="student-register-form" method="post" novalidate>
+                <div>
+                    <label for="full-name">Full Name:</label>
+                    <input type="text" id="full-name"
+                           name="full_name" required
+                           autocomplete="name" />
+                </div>
+
+                <div>
+                    <label for="register-email">Email Address:</label>
+                    <input type="email" id="register-email"
+                           name="email" required
+                           autocomplete="email" />
+                </div>
+
+                <div>
+                    <label for="register-password">Password:</label>
+                    <input type="password" id="register-password"
+                           name="password" minlength="8" required
+                           autocomplete="new-password" />
+                </div>
+
+                <div>
+                    <label for="confirm-password">Confirm Password:</label>
+                    <input type="password" id="confirm-password"
+                           name="confirm-password" minlength="8"
+                           required autocomplete="new-password" />
+                </div>
+
+                <button type="submit">Create Account</button>
+            </form>
+        </section>
+
+        <!-- Administrator Login -->
+        <section id="administrator-login">
+            <h2>Administrator Login</h2>
+
+            <form id="admin-login-form" method="post" novalidate>
+                <div>
+                    <label for="admin-email">Administrator Email:</label>
+                    <input type="email" id="admin-email"
+                           name="email" required />
+                </div>
+
+                <div>
+                    <label for="admin-password">Password:</label>
+                    <input type="password" id="admin-password"
+                           name="password" required />
+                </div>
+
+                <button type="submit">Administrator Login</button>
+            </form>
+        </section>
+
+        <div id="auth-message" role="status"
+             aria-live="polite"></div>
+
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Gap2Goal. All rights reserved.</p>
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Gap2Goal helps students identify skill gaps and achieve career goals." />
+    <title>Gap2Goal | Home</title>
+
+    <!-- External stylesheet (presentation) and script (behaviour) -->
+    <link rel="stylesheet" href="style.css" />
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+    <!-- Header: site name, page title and navigation menu -->
+    <header>
+        <!-- Site name -->
+        <h1>Gap2Goal</h1>
+        <p>From Skill Gaps to Career Goals</p>
+
+        <!-- Navigation menu -->
+        <nav aria-label="Main Navigation">
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="#features">Features</a></li>
+                <li><a href="#how-it-works">How It Works</a></li>
+                <li><a href="login.html">Log In</a></li>
+                <li><a href="login.html#register">Register</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero section: the first thing visitors see -->
+    <div class="hero">
+        <div class="hero-inner">
+
+            <!-- Left side: badge, title, text and buttons -->
+            <div class="hero-text">
+                <!-- Small badge above the title -->
+                <span class="hero-badge">
+                    <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7-6.2-3.7-6.2 3.7 1.6-7L2 9.2l7.1-.6z"/></svg>
+                    Your Future Starts Here
+                </span>
+
+                <!-- Main title (the colored part is the span) -->
+                <h2 class="hero-title">
+                    Close Your Skill Gaps,<br />
+                    Reach Your <span>Career Goals</span>
+                </h2>
+
+                <p class="hero-sub">
+                    Discover the skills you need for your dream career,
+                    get project recommendations, and track your progress
+                    step by step.
+                </p>
+
+                <!-- Buttons -->
+                <div class="hero-actions">
+                    <a href="login.html" class="btn-primary">Get Started &rarr;</a>
+                    <a href="#features" class="btn-outline">Explore Features</a>
+                </div>
+            </div>
+
+            <!-- Right side: drawing (stairs + graduation cap) instead of a photo -->
+            <div class="hero-visual" aria-hidden="true">
+                <div class="hero-script">Dream<br />Learn<br />Achieve</div>
+
+                <!-- The drawing is SVG (code only, no image file needed) -->
+                <svg viewBox="0 0 460 360" class="hero-art">
+                    <defs>
+                        <linearGradient id="blob" x1="0" y1="0" x2="1" y2="1">
+                            <stop offset="0" stop-color="#f7b6d4"/>
+                            <stop offset="1" stop-color="#e86aa6"/>
+                        </linearGradient>
+                        <linearGradient id="step" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0" stop-color="#1E3E6E"/>
+                            <stop offset="1" stop-color="#0F294A"/>
+                        </linearGradient>
+                    </defs>
+
+                    <!-- Pink circle behind the stairs -->
+                    <circle cx="240" cy="185" r="150" fill="url(#blob)" opacity="0.85"/>
+                    <circle cx="395" cy="55" r="22" fill="#d43788" opacity="0.25"/>
+                    <circle cx="60" cy="250" r="12" fill="#0F294A" opacity="0.15"/>
+
+                    <!-- Stairs (4 steps going up) -->
+                    <rect x="110" y="270" width="70" height="50" rx="4" fill="url(#step)"/>
+                    <rect x="180" y="220" width="70" height="100" rx="4" fill="url(#step)"/>
+                    <rect x="250" y="170" width="70" height="150" rx="4" fill="url(#step)"/>
+                    <rect x="320" y="120" width="70" height="200" rx="4" fill="url(#step)"/>
+                    <rect x="100" y="318" width="300" height="8" rx="4" fill="#07162C" opacity="0.25"/>
+
+                    <!-- Flag on the top step (the goal) -->
+                    <line x1="355" y1="120" x2="355" y2="68" stroke="#07162C" stroke-width="4" stroke-linecap="round"/>
+                    <path d="M357 70 L395 84 L357 98 Z" fill="#d43788"/>
+
+                    <!-- Graduation cap (floats up and down) -->
+                    <g class="hero-cap" transform="rotate(-12 110 80)">
+                        <path d="M80 92 v26 c0 12 60 12 60 0 v-26 L110 104 Z" fill="#1E3E6E"/>
+                        <path d="M110 48 L172 74 L110 100 L48 74 Z" fill="#0F294A"/>
+                        <line x1="164" y1="77" x2="164" y2="112" stroke="#d43788" stroke-width="3" stroke-linecap="round"/>
+                        <circle cx="164" cy="116" r="5" fill="#d43788"/>
+                    </g>
+
+                    <path d="M430 190 v16 M422 198 h16" stroke="#d43788" stroke-width="3" stroke-linecap="round"/>
+                    <path d="M40 140 v12 M34 146 h12" stroke="#0F294A" stroke-width="3" stroke-linecap="round" opacity="0.4"/>
+                </svg>
+            </div>
+
+        </div>
+
+        <!-- Features strip under the hero -->
+        <div class="hero-strip">
+            <div class="strip-item">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10m6 10V4m6 16v-7m6 7H2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                <div><strong>Skill-Gap Analysis</strong><span>Compare with job needs</span></div>
+            </div>
+            <div class="strip-item">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h18v12H3zM9 8V5h6v3M3 13h18" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+                <div><strong>Career Exploration</strong><span>Pick your target career</span></div>
+            </div>
+            <div class="strip-item">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h7a2 2 0 0 1 2 2v13a2 2 0 0 0-2-2H4zM20 5h-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+                <div><strong>Smart Recommendations</strong><span>Projects and resources</span></div>
+            </div>
+            <div class="strip-item">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8m0 0h-6m6 0v6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <div><strong>Progress Tracking</strong><span>See how far you've come</span></div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- Main content of the page -->
+    <main>
+
+        <!-- Overview: short intro about the platform -->
+        <section id="overview">
+            <h2>Build Your Future with Gap2Goal</h2>
+
+            <p>
+                Gap2Goal is a career development platform designed
+                to help students understand their current skills
+                and identify the skills they need to achieve
+                their target careers.
+            </p>
+
+            <p>
+                Explore career opportunities, discover skill gaps,
+                receive project recommendations, and track your
+                learning progress in one place.
+            </p>
+
+            <a href="login.html">Get Started</a>
+        </section>
+
+        <!-- Features: the main things the platform offers -->
+        <section id="features">
+            <h2>Our Key Features</h2>
+
+            <article>
+                <h3>Profile Management</h3>
+                <p>Create and manage your personal profile and skills.</p>
+            </article>
+
+            <article>
+                <h3>Career Exploration</h3>
+                <p>Explore career options and select your target career.</p>
+            </article>
+
+            <article>
+                <h3>Skill-Gap Analysis</h3>
+                <p>Compare your skills with job requirements.</p>
+            </article>
+
+            <article>
+                <h3>Smart Recommendations</h3>
+                <p>Discover recommended projects and learning resources.</p>
+            </article>
+
+            <article>
+                <h3>Progress Tracking</h3>
+                <p>Track completed projects and monitor your progress.</p>
+            </article>
+        </section>
+
+        <!-- How it works: step-by-step list -->
+        <section id="how-it-works">
+            <h2>How Gap2Goal Works</h2>
+
+            <ol>
+                <li>Register or log in to your account.</li>
+                <li>Complete your profile and add your skills.</li>
+                <li>Select your target career.</li>
+                <li>Compare your skills with job requirements.</li>
+                <li>Identify your missing skills.</li>
+                <li>Explore recommended projects and resources.</li>
+                <li>Track your progress and update your skills.</li>
+            </ol>
+        </section>
+
+        <!-- Call to action: login / create account buttons -->
+        <section id="get-started">
+            <h2>Ready to Reach Your Career Goals?</h2>
+
+            <p>
+                Start identifying your skill gaps and take
+                the next step toward your future career.
+            </p>
+
+            <a href="login.html">Login</a>
+            <a href="login.html#register">Create an Account</a>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 Gap2Goal. All rights reserved.</p>
+    </footer>
+
+</body>
+</html>

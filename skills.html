@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Manage your skills and explore careers." />
+    <title>Gap2Goal | Skills and Career</title>
+
+    <!-- External stylesheet (presentation) and script (behaviour) -->
+    <link rel="stylesheet" href="style.css" />
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+    <!-- Header: site name, page title and navigation menu -->
+    <header>
+        <!-- Site name -->
+        <h1>Gap2Goal</h1>
+        <h2>Skills and Career Selection</h2>
+
+        <!-- Navigation menu -->
+        <nav aria-label="Main Navigation">
+            <ul>
+                <li><a href="dashboard.html">Dashboard</a></li>
+                <li><a href="results.html">Skill-Gap Results</a></li>
+                <li><a href="projects.html">Projects</a></li>
+                <li><a href="progress.html">Progress</a></li>
+                <li><a href="#" data-logout>Log Out</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Main content of the page -->
+    <main>
+
+        <!-- Profile form: update name and email -->
+        <section id="profile-management">
+            <h2>Profile Management</h2>
+
+            <!-- Form: sends the data to # -->
+            <form action="#" method="get">
+
+                <div>
+                    <label for="student-name">Full Name:</label>
+                    <input type="text" id="student-name"
+                           name="student-name" required />
+                </div>
+
+                <div>
+                    <label for="student-email">Email:</label>
+                    <input type="email" id="student-email"
+                           name="student-email" required />
+                </div>
+
+                <button type="submit">Update Profile</button>
+
+            </form>
+        </section>
+
+        <!-- Skills form + list of current skills -->
+        <section id="skills-management">
+            <h2>Manage Your Skills</h2>
+
+            <!-- Form: sends the data to # -->
+            <form action="#" method="get">
+
+                <div>
+                    <label for="skill-name">Skill Name:</label>
+                    <input type="text" id="skill-name"
+                           name="skill-name" placeholder="Example: HTML" required />
+                </div>
+
+                <div>
+                    <label for="skill-level">Skill Level:</label>
+                    <select id="skill-level" name="skill-level" required>
+                        <option value="">Select Your Level</option>
+                        <option value="beginner">Beginner</option>
+                        <option value="intermediate">Intermediate</option>
+                        <option value="advanced">Advanced</option>
+                    </select>
+                </div>
+
+                <button type="submit">Add Skill</button>
+
+            </form>
+
+            <h3>My Current Skills</h3>
+
+            <ul>
+                <li>HTML - Intermediate</li>
+                <li>CSS - Beginner</li>
+                <li>Problem Solving - Intermediate</li>
+            </ul>
+
+            <p>
+                You can add or update your skills
+                to maintain an accurate student profile.
+            </p>
+        </section>
+
+        <!-- Choose the target career (then goes to the results page) -->
+        <section id="career-exploration">
+            <h2>Explore Career Options</h2>
+
+            <!-- Form: sends the data to results.html -->
+            <form action="results.html" method="get">
+
+                <div>
+                    <label for="target-career">Select Your Target Career:</label>
+
+                    <select id="target-career" name="target-career" required>
+                        <option value="">Choose a Career</option>
+                        <option value="frontend-developer">Frontend Developer</option>
+                        <option value="backend-developer">Backend Developer</option>
+                        <option value="fullstack-developer">Full Stack Developer</option>
+                        <option value="data-analyst">Data Analyst</option>
+                        <option value="ui-ux-designer">UI/UX Designer</option>
+                    </select>
+                </div>
+
+                <button type="submit">Select Career and Analyze Skills</button>
+
+            </form>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 Gap2Goal. All rights reserved.</p>
+    </footer>
+
+</body>
+</html>

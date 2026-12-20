@@ -1,0 +1,742 @@
+/* Colors and shared values (change the colors from here) */
+:root {
+    --navy-dark: #07162C;
+    --navy-primary: #0F294A;
+    --navy-light: #1E3E6E;
+    --pink: #d43788;
+    --pink-hover: #b5296f;
+    --pink-light: #F9F6EE;
+    --bg-color: #F4F6F9;
+    --card-bg: #FFFFFF;
+    --text-main: #1A2530;
+    --text-muted: #5C6B73;
+    --border-color: #D1D8E0;
+    --radius: 8px;
+    --shadow: 0 4px 12px rgba(15, 41, 74, 0.08);
+    --transition: all 0.3s ease;
+}
+
+/* Reset the default browser spacing */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+/* Page base: font, background and layout (keeps the footer at the bottom) */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-main);
+    line-height: 1.6;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* Header: dark navy bar with a pink bottom line */
+header {
+    background: linear-gradient(135deg, var(--navy-dark), var(--navy-primary));
+    color: #FFFFFF;
+    padding: 2rem 1rem;
+    text-align: center;
+    border-bottom: 4px solid var(--pink);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+}
+
+/* Make the text inside the header white */
+header p, 
+header span, 
+header h2 {
+    color: #FFFFFF;
+}
+
+/* Brand text (not used at the moment) */
+.brand {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 0.4rem;
+}
+
+.brand-name {
+    font-size: 2.2rem;
+    font-weight: bold;
+    color: #FFFFFF;
+    letter-spacing: 1px;
+}
+
+/* Navigation menu */
+nav {
+    margin-top: 1.5rem;
+}
+
+/* Menu links in one centered row */
+nav ul {
+    list-style: none;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+    padding: 0;
+}
+
+/* Menu link style */
+nav a, 
+header nav a {
+    color: #FFFFFF;
+    text-decoration: none;
+    font-weight: 500;
+    padding: 0.5rem 1rem;
+    border-radius: var(--radius);
+    transition: var(--transition);
+    border: 1px solid transparent;
+}
+
+/* Menu link when the mouse is over it */
+nav a:hover, 
+header nav a:hover {
+    background-color: rgba(212, 55, 136, 0.15);
+    color: var(--pink);
+    border-color: var(--pink);
+}
+
+/* Main content area (centered, max width 1000px) */
+main {
+    max-width: 1000px;
+    width: 100%;
+    margin: 2rem auto;
+    padding: 0 1.5rem;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+/* Section cards: white box with a shadow */
+section {
+    background-color: var(--card-bg);
+    border-radius: var(--radius);
+    padding: 2rem;
+    box-shadow: var(--shadow);
+    border-top: 3px solid var(--navy-primary);
+}
+
+/* Section titles */
+section h2 {
+    color: var(--navy-primary);
+    font-size: 1.5rem;
+    margin-bottom: 1.25rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 2px solid var(--bg-color);
+}
+
+/* Sub-titles */
+section h3 {
+    color: var(--navy-light);
+    font-size: 1.2rem;
+    margin: 1rem 0 0.5rem;
+}
+
+/* Paragraphs */
+p {
+    margin-bottom: 1rem;
+    color: var(--text-main);
+}
+
+/* Article boxes (pink line on the left) */
+article {
+    background-color: var(--bg-color);
+    border-left: 4px solid var(--pink);
+    padding: 1.25rem;
+    margin-bottom: 1.25rem;
+    border-radius: 0 var(--radius) var(--radius) 0;
+    transition: var(--transition);
+}
+
+/* Small lift effect when hovering an article */
+article:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+}
+
+/* Description lists (profile / stats) as two columns */
+dl {
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    gap: 0.75rem 1.5rem;
+    margin-bottom: 1.5rem;
+    background-color: var(--bg-color);
+    padding: 1.25rem;
+    border-radius: var(--radius);
+}
+
+/* Label side of the list */
+dt {
+    font-weight: 600;
+    color: var(--navy-primary);
+}
+
+/* Value side of the list */
+dd {
+    color: var(--text-main);
+}
+
+/* Forms: fields stacked vertically */
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+}
+
+/* Each field (label + input) */
+form div {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+}
+
+/* Field labels */
+label {
+    font-weight: 600;
+    font-size: 0.95rem;
+    color: var(--navy-primary);
+}
+
+/* Text inputs and dropdowns */
+input[type="text"],
+input[type="email"],
+input[type="password"],
+select {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+    font-size: 1rem;
+    background-color: #FFFFFF;
+    color: var(--text-main);
+    transition: var(--transition);
+}
+
+/* Pink glow when a field is selected */
+input:focus,
+select:focus {
+    outline: none;
+    border-color: var(--pink);
+    box-shadow: 0 0 0 3px rgba(212, 55, 136, 0.2);
+}
+
+/* Buttons and links inside sections (navy) */
+button,
+section > a {
+    display: inline-block;
+    background-color: var(--navy-primary);
+    color: #FFFFFF;
+    font-weight: 600;
+    padding: 0.75rem 1.5rem;
+    border: none;
+    border-radius: var(--radius);
+    text-decoration: none;
+    text-align: center;
+    cursor: pointer;
+    transition: var(--transition);
+    box-shadow: 0 2px 4px rgba(15, 41, 74, 0.2);
+}
+
+/* Button hover effect */
+button:hover,
+section > a:hover {
+    background-color: var(--navy-light);
+    color: var(--pink);
+}
+
+/* Pink main buttons (submit + call to action) */
+button[type="submit"],
+#overview a,
+#get-started a {
+    background-color: var(--pink);
+    color: #FFFFFF;
+}
+
+/* Darker pink on hover */
+button[type="submit"]:hover,
+#overview a:hover,
+#get-started a:hover {
+    background-color: var(--pink-hover);
+}
+
+/* Tables */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 1rem;
+    background-color: #FFFFFF;
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+}
+
+/* Table title */
+caption {
+    font-weight: 600;
+    color: var(--navy-primary);
+    margin-bottom: 0.75rem;
+    text-align: left;
+    font-size: 1.1rem;
+}
+
+/* Table cells */
+th, td {
+    padding: 0.85rem 1rem;
+    text-align: left;
+    border-bottom: 1px solid var(--border-color);
+}
+
+/* Table header (navy) */
+th {
+    background-color: var(--navy-primary);
+    color: #FFFFFF;
+    font-weight: 600;
+}
+
+/* Highlight a row on hover */
+tr:hover {
+    background-color: var(--pink-light);
+}
+
+/* Lists */
+ul, ol {
+    margin-left: 1.5rem;
+    margin-bottom: 1rem;
+}
+
+/* List items */
+li {
+    margin-bottom: 0.5rem;
+}
+
+/* Footer */
+footer {
+    background-color: var(--navy-dark);
+    color: #FFFFFF;
+    text-align: center;
+    padding: 1.5rem;
+    margin-top: auto;
+    border-top: 3px solid var(--pink);
+    font-size: 0.9rem;
+}
+
+footer p {
+    color: #FFFFFF;
+}
+
+/* Phones and small screens: menu stacks vertically */
+@media (max-width: 768px) {
+    nav ul {
+        flex-direction: column;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    dl {
+        grid-template-columns: 1fr;
+        gap: 0.25rem;
+    }
+
+    dd {
+        margin-bottom: 0.75rem;
+    }
+
+    main {
+        padding: 0 1rem;
+    }
+}
+
+/* ===== Hero (home page) ===== */
+/* Hero background: soft pink gradient */
+.hero {
+    background:
+        radial-gradient(circle at 85% 20%, rgba(212, 55, 136, 0.18), transparent 45%),
+        linear-gradient(135deg, #fdf1f7 0%, #f6dcea 100%);
+    padding: 3rem 1.5rem 2rem;
+    overflow: hidden;
+}
+
+/* Two columns: text on the left, drawing on the right */
+.hero-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    align-items: center;
+    gap: 2rem;
+}
+
+/* Small white badge above the title */
+.hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    background: #FFFFFF;
+    color: var(--navy-primary);
+    font-size: 0.85rem;
+    font-weight: 600;
+    padding: 0.35rem 0.9rem;
+    border-radius: 999px;
+    box-shadow: 0 2px 6px rgba(15, 41, 74, 0.1);
+    margin-bottom: 1.25rem;
+}
+
+.hero-badge svg { color: var(--pink); }
+
+/* Hero main title */
+.hero .hero-title {
+    color: var(--navy-dark);
+    font-size: clamp(1.9rem, 3.6vw, 2.8rem);
+    line-height: 1.15;
+    margin: 0 0 1rem;
+    padding: 0;
+    border: none;
+}
+
+/* Colored part of the title */
+.hero-title span { color: var(--pink); }
+
+/* Text under the title */
+.hero .hero-sub {
+    color: var(--text-muted);
+    font-size: 1.1rem;
+    max-width: 34rem;
+    margin-bottom: 1.75rem;
+}
+
+/* Hero buttons row */
+.hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+/* Shared style for both hero buttons */
+.btn-primary,
+.btn-outline {
+    display: inline-block;
+    padding: 0.8rem 1.6rem;
+    border-radius: var(--radius);
+    font-weight: 600;
+    text-decoration: none;
+    transition: var(--transition);
+}
+
+/* Pink button */
+.btn-primary {
+    background: var(--pink);
+    color: #FFFFFF;
+    box-shadow: 0 4px 10px rgba(212, 55, 136, 0.35);
+}
+
+.btn-primary:hover { background: var(--pink-hover); transform: translateY(-2px); }
+
+/* Outline button */
+.btn-outline {
+    background: transparent;
+    color: var(--navy-primary);
+    border: 2px solid var(--navy-primary);
+}
+
+.btn-outline:hover { background: var(--navy-primary); color: #FFFFFF; }
+
+/* Holder of the drawing */
+.hero-visual {
+    position: relative;
+}
+
+.hero-art {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* Floating animation for the graduation cap */
+.hero-cap {
+    animation: hero-float 4s ease-in-out infinite;
+    transform-box: fill-box;
+}
+
+/* Animation steps: up and down */
+@keyframes hero-float {
+    0%, 100% { translate: 0 0; }
+    50% { translate: 0 -8px; }
+}
+
+/* Turn off the animation for people who prefer less motion */
+@media (prefers-reduced-motion: reduce) {
+    .hero-cap { animation: none; }
+}
+
+/* Handwritten text "Dream Learn Achieve" */
+.hero-script {
+    position: absolute;
+    top: -18px;
+    right: -8px;
+    text-align: right;
+    font-family: 'Segoe Script', 'Brush Script MT', 'Comic Sans MS', cursive;
+    font-size: 1.5rem;
+    line-height: 1.25;
+    color: var(--navy-primary);
+    transform: rotate(-6deg);
+}
+
+/* Pink line under the handwritten text */
+.hero-script::after {
+    content: "";
+    display: block;
+    width: 70%;
+    height: 4px;
+    margin: 0.4rem 0 0 auto;
+    border-radius: 4px;
+    background: var(--pink);
+}
+
+/* White features strip under the hero (4 columns) */
+.hero-strip {
+    max-width: 1100px;
+    margin: 2rem auto 0;
+    background: #FFFFFF;
+    border-radius: 14px;
+    box-shadow: var(--shadow);
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+}
+
+/* One feature in the strip */
+.strip-item {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    padding: 1.1rem 1.25rem;
+    border-right: 1px solid var(--border-color);
+}
+
+.strip-item:last-child { border-right: none; }
+
+/* Feature icon */
+.strip-item svg {
+    width: 34px;
+    height: 34px;
+    flex-shrink: 0;
+    color: var(--pink);
+}
+
+/* Feature title */
+.strip-item strong {
+    display: block;
+    color: var(--navy-primary);
+    font-size: 0.95rem;
+    line-height: 1.3;
+}
+
+/* Feature description */
+.strip-item span {
+    color: var(--text-muted);
+    font-size: 0.8rem;
+}
+
+/* Tablets: hero becomes one column, strip becomes 2 columns */
+@media (max-width: 900px) {
+    .hero-inner { grid-template-columns: 1fr; text-align: center; }
+    .hero .hero-sub { margin-left: auto; margin-right: auto; }
+    .hero-actions { justify-content: center; }
+    .hero-visual { max-width: 380px; margin: 0 auto; }
+    .hero-script { font-size: 1.15rem; }
+    .hero-strip { grid-template-columns: 1fr 1fr; }
+    .strip-item:nth-child(2) { border-right: none; }
+    .strip-item:nth-child(-n+2) { border-bottom: 1px solid var(--border-color); }
+}
+
+/* Small phones: strip becomes 1 column */
+@media (max-width: 520px) {
+    .hero { padding: 2rem 1rem 1.5rem; }
+    .hero-strip { grid-template-columns: 1fr; }
+    .strip-item { border-right: none; border-bottom: 1px solid var(--border-color); }
+    .strip-item:last-child { border-bottom: none; }
+}
+
+/* ===== Admin page ===== */
+/* Lets wide tables scroll sideways on small screens */
+.table-wrap {
+    overflow-x: auto;
+    margin-top: 1.5rem;
+}
+
+/* Smaller buttons inside tables (View / Edit / Delete) */
+table button {
+    padding: 0.4rem 0.9rem;
+    font-size: 0.85rem;
+    margin-right: 0.35rem;
+}
+
+/* Red button for dangerous actions (Remove / Delete) */
+button.btn-danger {
+    background-color: #b3261e;
+    padding: 0.25rem 0.7rem;
+    font-size: 0.8rem;
+    border-radius: 6px;
+}
+
+#skills-management ul {
+    list-style: none;
+    margin-left: 0;
+    padding-left: 0;
+}
+
+.skill-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.6rem 0.9rem;
+    margin-bottom: 0.5rem;
+    background-color: var(--bg-color);
+    border-radius: var(--radius);
+}
+
+button.btn-danger.btn-tiny {
+    padding: 0.3rem 0.75rem;
+    font-size: 0.85rem;
+    line-height: 1.2;
+    border-radius: 6px;
+    box-shadow: none;
+    margin: 0;
+    flex-shrink: 0;
+}
+
+button.btn-danger:hover {
+    background-color: #8c1d18;
+    color: #FFFFFF;
+}
+#project-tracking td:nth-child(2) { 
+    display: flex;
+     justify-content: space-between;
+      align-items: center; 
+      gap: 1.5rem; }
+button.status-toggle { 
+    box-shadow: none;
+     padding: 0.35rem 0.75rem;
+      font-size: 0.8rem;
+       margin: 0; }
+
+/* ==========================================================================
+   Additions for the database version (classes used by script.js)
+   ========================================================================== */
+
+/* Login page: links in the header are not inside a list */
+nav > a {
+    margin: 0 0.5rem;
+}
+
+/* Message area under the login forms */
+#auth-message {
+    padding: 0;
+    border-radius: var(--radius);
+    font-weight: 600;
+}
+
+#auth-message.error,
+#auth-message.success {
+    padding: 0.9rem 1.2rem;
+}
+
+#auth-message.error {
+    background-color: #fdecea;
+    color: #8c1d18;
+    border: 1px solid #b3261e;
+}
+
+#auth-message.success {
+    background-color: #e6f4ea;
+    color: #1e6b34;
+    border: 1px solid #2e7d32;
+}
+
+/* Status badges (results + progress + skills pages) */
+.badge {
+    display: inline-block;
+    padding: 0.2rem 0.7rem;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #FFFFFF;
+}
+
+.badge.success { background-color: #2e7d32; }
+.badge.danger  { background-color: #b3261e; }
+.badge.warning { background-color: #b26a00; }
+.badge.info    { background-color: var(--navy-light); }
+
+/* Popup message (toast) */
+.g2g-toast {
+    position: fixed;
+    bottom: 1.5rem;
+    left: 50%;
+    transform: translate(-50%, 20px);
+    max-width: 90%;
+    padding: 0.85rem 1.4rem;
+    border-radius: var(--radius);
+    color: #FFFFFF;
+    font-weight: 600;
+    box-shadow: var(--shadow);
+    opacity: 0;
+    pointer-events: none;
+    transition: var(--transition);
+    z-index: 1000;
+}
+
+.g2g-toast.show {
+    opacity: 1;
+    transform: translate(-50%, 0);
+}
+
+.g2g-toast.success { background-color: #2e7d32; }
+.g2g-toast.error   { background-color: #b3261e; }
+
+/* Progress bar */
+.progress-track {
+    width: 100%;
+    height: 14px;
+    margin-top: 1rem;
+    background-color: var(--border-color);
+    border-radius: 999px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    width: 0;
+    height: 100%;
+    background: linear-gradient(90deg, var(--pink), var(--navy-light));
+    border-radius: 999px;
+    transition: width 0.5s ease;
+}
+
+/* Project picture */
+.project-thumbnail {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    max-height: 200px;
+    margin-bottom: 0.75rem;
+    border-radius: var(--radius);
+    object-fit: cover;
+}
+
+/* Small buttons (status change) */
+.btn-tiny {
+    padding: 0.3rem 0.75rem;
+    font-size: 0.85rem;
+}
+
+/* Disabled-looking "no JavaScript" text should not leave big gaps */
+article > a {
+    display: inline-block;
+    margin-top: 0.25rem;
+}

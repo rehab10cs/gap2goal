@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Track your learning and career development progress." />
+    <title>Gap2Goal | Progress Tracking</title>
+
+    <!-- External stylesheet (presentation) and script (behaviour) -->
+    <link rel="stylesheet" href="style.css" />
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+    <!-- Header: site name, page title and navigation menu -->
+    <header>
+        <!-- Site name -->
+        <h1>Gap2Goal</h1>
+        <h2>Progress Tracking</h2>
+
+        <!-- Navigation menu -->
+        <nav aria-label="Main Navigation">
+            <ul>
+                <li><a href="dashboard.html">Dashboard</a></li>
+                <li><a href="skills.html">Skills and Career</a></li>
+                <li><a href="results.html">Skill-Gap Results</a></li>
+                <li><a href="projects.html">Projects and Resources</a></li>
+                <li><a href="#" data-logout>Log Out</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Main content of the page -->
+    <main>
+
+        <!-- Progress summary numbers -->
+        <section id="progress-overview">
+            <h2>My Learning Progress</h2>
+
+            <dl>
+                <dt>Total Projects:</dt>
+                <dd>3</dd>
+
+                <dt>Completed Projects:</dt>
+                <dd>1</dd>
+
+                <dt>In Progress:</dt>
+                <dd>1</dd>
+
+                <dt>Not Started:</dt>
+                <dd>1</dd>
+            </dl>
+        </section>
+
+        <!-- Table of project status -->
+        <section id="project-tracking">
+            <h2>Track Completed Projects</h2>
+
+            <!-- Table -->
+            <table>
+                <caption>My Projects Status</caption>
+
+                <thead>
+                    <tr>
+                        <th scope="col">Project Name</th>
+                        <th scope="col">Status</th>
+                        <th scope="col">Completion</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr>
+                        <td>Personal Portfolio Website</td>
+                        <td>Completed</td>
+                        <td>100%</td>
+                    </tr>
+
+                    <tr>
+                        <td>Interactive To-Do List</td>
+                        <td>In Progress</td>
+                        <td>50%</td>
+                    </tr>
+
+                    <tr>
+                        <td>Responsive Landing Page</td>
+                        <td>Not Started</td>
+                        <td>0%</td>
+                    </tr>
+                </tbody>
+
+            </table>
+        </section>
+
+        <!-- Form to update a skill level -->
+        <section id="update-skills">
+            <h2>Update Your Skills</h2>
+
+            <!-- Form: sends the data to skills.html -->
+            <form action="skills.html" method="get">
+
+                <div>
+                    <label for="skill-name">Skill Name:</label>
+                    <input type="text" id="skill-name"
+                           name="skill-name" required />
+                </div>
+
+                <div>
+                    <label for="new-level">New Skill Level:</label>
+
+                    <select id="new-level" name="new-level" required>
+                        <option value="">Select Level</option>
+                        <option value="beginner">Beginner</option>
+                        <option value="intermediate">Intermediate</option>
+                        <option value="advanced">Advanced</option>
+                    </select>
+                </div>
+
+                <button type="submit">Update Skill</button>
+
+            </form>
+        </section>
+
+        <!-- Progress statistics and progress bar -->
+        <section id="progress-statistics">
+            <h2>Progress Statistics</h2>
+
+            <p>Overall Project Completion: 50%</p>
+
+            <p>Skills Improved: 2</p>
+
+            <p>Projects Completed: 1</p>
+
+            <a href="results.html">Review Skill-Gap Results</a>
+
+            <!-- Progress bar (the width is set by script.js) -->
+            <div class="progress-track">
+                <div class="progress-fill"></div>
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 Gap2Goal. All rights reserved.</p>
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Administrator dashboard to manage students, careers and projects." />
+    <title>Gap2Goal | Administrator Dashboard</title>
+
+    <!-- External stylesheet (presentation) and script (behaviour) -->
+    <link rel="stylesheet" href="style.css" />
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+    <!-- Header: site name, page title and navigation menu -->
+    <header>
+        <!-- Site name -->
+        <h1>Gap2Goal</h1>
+        <h2>Administrator Dashboard</h2>
+
+        <!-- Navigation menu (links jump to sections of this page) -->
+        <nav aria-label="Administrator Navigation">
+            <ul>
+                <li><a href="#admin-overview">Overview</a></li>
+                <li><a href="#manage-students">Students</a></li>
+                <li><a href="#manage-careers">Careers</a></li>
+                <li><a href="#manage-projects">Projects</a></li>
+                <li><a href="#" data-logout>Log Out</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Main content of the page -->
+    <main>
+
+        <!-- Overview: quick numbers about the platform -->
+        <section id="admin-overview">
+            <h2>Platform Overview</h2>
+
+            <dl>
+                <dt>Registered Students:</dt>
+                <dd>24</dd>
+
+                <dt>Available Careers:</dt>
+                <dd>5</dd>
+
+                <dt>Recommended Projects:</dt>
+                <dd>3</dd>
+
+                <dt>Learning Resources:</dt>
+                <dd>6</dd>
+            </dl>
+        </section>
+
+        <!-- Manage students: table with the registered students -->
+        <section id="manage-students">
+            <h2>Manage Students</h2>
+
+            <!-- Wrapper lets the table scroll sideways on small screens -->
+            <div class="table-wrap">
+                <table>
+                    <caption>Registered Students</caption>
+
+                    <thead>
+                        <tr>
+                            <th scope="col">Name</th>
+                            <th scope="col">Email</th>
+                            <th scope="col">Target Career</th>
+                            <th scope="col">Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        <tr>
+                            <td>Student One</td>
+                            <td>student1@example.com</td>
+                            <td>Frontend Developer</td>
+                            <td>
+                                <button type="button">View</button>
+                                <button type="button" class="btn-danger">Remove</button>
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td>Student Two</td>
+                            <td>student2@example.com</td>
+                            <td>Data Analyst</td>
+                            <td>
+                                <button type="button">View</button>
+                                <button type="button" class="btn-danger">Remove</button>
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td>Student Three</td>
+                            <td>student3@example.com</td>
+                            <td>Not Selected Yet</td>
+                            <td>
+                                <button type="button">View</button>
+                                <button type="button" class="btn-danger">Remove</button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Manage careers: add a career + table of existing careers -->
+        <section id="manage-careers">
+            <h2>Manage Careers and Required Skills</h2>
+
+            <!-- Form: add a new career -->
+            <form action="#" method="get">
+
+                <div>
+                    <label for="career-name">Career Name:</label>
+                    <input type="text" id="career-name"
+                           name="career-name" placeholder="Example: Frontend Developer" required />
+                </div>
+
+                <div>
+                    <label for="required-skills">Required Skills:</label>
+                    <input type="text" id="required-skills"
+                           name="required-skills" placeholder="Example: HTML, CSS, JavaScript" required />
+                </div>
+
+                <div>
+                    <label for="required-level">Required Level:</label>
+                    <select id="required-level" name="required-level" required>
+                        <option value="">Select Level</option>
+                        <option value="beginner">Beginner</option>
+                        <option value="intermediate">Intermediate</option>
+                        <option value="advanced">Advanced</option>
+                    </select>
+                </div>
+
+                <button type="submit">Add Career</button>
+
+            </form>
+
+            <div class="table-wrap">
+                <table>
+                    <caption>Available Careers</caption>
+
+                    <thead>
+                        <tr>
+                            <th scope="col">Career</th>
+                            <th scope="col">Required Skills</th>
+                            <th scope="col">Level</th>
+                            <th scope="col">Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        <tr>
+                            <td>Frontend Developer</td>
+                            <td>HTML, CSS, JavaScript, Responsive Design</td>
+                            <td>Intermediate</td>
+                            <td>
+                                <button type="button">Edit</button>
+                                <button type="button" class="btn-danger">Delete</button>
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td>Backend Developer</td>
+                            <td>Databases, APIs, Server Logic</td>
+                            <td>Intermediate</td>
+                            <td>
+                                <button type="button">Edit</button>
+                                <button type="button" class="btn-danger">Delete</button>
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td>Data Analyst</td>
+                            <td>Excel, SQL, Data Visualization</td>
+                            <td>Intermediate</td>
+                            <td>
+                                <button type="button">Edit</button>
+                                <button type="button" class="btn-danger">Delete</button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Manage projects: add a project + table of existing projects -->
+        <section id="manage-projects">
+            <h2>Manage Projects and Resources</h2>
+
+            <!-- Form: add a new project with a learning resource -->
+            <form action="#" method="get">
+
+                <div>
+                    <label for="project-title">Project Title:</label>
+                    <input type="text" id="project-title"
+                           name="project-title" placeholder="Example: Personal Portfolio Website" required />
+                </div>
+
+                <div>
+                    <label for="project-skills">Related Skills:</label>
+                    <input type="text" id="project-skills"
+                           name="project-skills" placeholder="Example: HTML, CSS" required />
+                </div>
+
+                <div>
+                    <label for="project-difficulty">Difficulty:</label>
+                    <select id="project-difficulty" name="project-difficulty" required>
+                        <option value="">Select Difficulty</option>
+                        <option value="beginner">Beginner</option>
+                        <option value="intermediate">Intermediate</option>
+                        <option value="advanced">Advanced</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label for="resource-link">Learning Resource Link:</label>
+                    <input type="text" id="resource-link"
+                           name="resource-link" placeholder="https://example.com" />
+                </div>
+
+                <button type="submit">Add Project</button>
+
+            </form>
+
+            <div class="table-wrap">
+                <table>
+                    <caption>Recommended Projects</caption>
+
+                    <thead>
+                        <tr>
+                            <th scope="col">Project</th>
+                            <th scope="col">Related Skills</th>
+                            <th scope="col">Difficulty</th>
+                            <th scope="col">Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        <tr>
+                            <td>Personal Portfolio Website</td>
+                            <td>HTML, CSS, Responsive Design</td>
+                            <td>Beginner</td>
+                            <td>
+                                <button type="button">Edit</button>
+                                <button type="button" class="btn-danger">Delete</button>
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td>Interactive To-Do List</td>
+                            <td>JavaScript, DOM Manipulation</td>
+                            <td>Intermediate</td>
+                            <td>
+                                <button type="button">Edit</button>
+                                <button type="button" class="btn-danger">Delete</button>
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td>Responsive Landing Page</td>
+                            <td>HTML, CSS, Responsive Design</td>
+                            <td>Beginner</td>
+                            <td>
+                                <button type="button">Edit</button>
+                                <button type="button" class="btn-danger">Delete</button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 Gap2Goal. All rights reserved.</p>
+    </footer>
+
+</body>
+</html>
